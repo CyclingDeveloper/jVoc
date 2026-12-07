@@ -1,10 +1,23 @@
 package com.vokabeltrainer.ui;
 
-import com.vokabeltrainer.db.DatabaseHelper;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+
+import javax.swing.BorderFactory;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JTabbedPane;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+
+import com.formdev.flatlaf.FlatLightLaf;
+import com.vokabeltrainer.db.DatabaseHelper;
 
 public class VokabelTrainerApp extends JFrame {
     private DatabaseHelper dbHelper;
@@ -135,11 +148,11 @@ public class VokabelTrainerApp extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            try {
-                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            } catch (Exception e) {}
-            new VokabelTrainerApp().setVisible(true);
-        });
+        FlatLightLaf.setup();
+        UIManager.put("Panel.background", new Color(0xCECEF6));
+        UIManager.put("TitledBorder.border",
+        BorderFactory.createLineBorder(new Color(0x7B7BB5)));   // Rahmenlinie
+        UIManager.put("TitledBorder.titleColor", new Color(0x333366)); // Überschrift
+        SwingUtilities.invokeLater(() -> new VokabelTrainerApp().setVisible(true));
     }
 }

@@ -166,11 +166,13 @@ public class LearnPanel extends JPanel {
 
         gbc.gridx = 0; gbc.gridy = 1; gbc.gridwidth = 3;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        tfQuestion = new JTextField(30);
+        tfQuestion = new JTextField(50);
         tfQuestion.setEditable(false);
         tfQuestion.setFont(new Font("Arial", Font.BOLD, 16));
+        tfQuestion.setBackground(Color.YELLOW);
+        gbc.weightx = 1.0;
         bottomPanel.add(tfQuestion, gbc);
-
+        gbc.weightx = 0;
         gbc.gridx = 3; gbc.gridy = 1; gbc.gridwidth = 1;
         gbc.fill = GridBagConstraints.NONE;
         btnLoudspeaker = new JButton("🔊");
